@@ -9,19 +9,14 @@ jobs:
     uses: arsdehnel/automation/.github/workflows/lint-code.yaml@main
     permissions:
       contents: read
+      packages: read
     secrets: inherit
 
   run-tests:
     uses: arsdehnel/automation/.github/workflows/run-tests.yaml@main
     permissions:
       contents: read
-    secrets: inherit
-
-  create-release-dry-run:
-    uses: arsdehnel/automation/.github/workflows/create-release-dry-run.yaml@main
-    permissions:
-      contents: read
-      pull-requests: write
+      packages: read
     secrets: inherit
 
   plan-github-setup:
@@ -34,4 +29,5 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+      packages: read
     secrets: inherit
