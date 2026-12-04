@@ -1,3 +1,9 @@
+## [1.0.5](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.4...v1.0.5) (2026-12-04)
+
+### Bug Fixes
+
+* try patching the request constructor ([7d88776](https://github.com/arsdehnel/rwsdk-atp/commit/7d887768fae76b0b7abdfa02a8cc17ab9904ba07))
+
 ## [1.0.4](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.3...v1.0.4) (2026-12-04)
 
 ### Bug Fixes
