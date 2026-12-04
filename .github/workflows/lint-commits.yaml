@@ -9,4 +9,5 @@ jobs:
     uses: arsdehnel/automation/.github/workflows/lint-commits.yaml@main
     permissions:
       contents: read
+      packages: read
     secrets: inherit
