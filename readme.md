@@ -27,10 +27,10 @@ pnpm resolves the symlink through the `exports` map, so imports like `rwsdk-atp`
 To remove and re-install when you're done (annoyingly `pnpm unlink` only works for globally linked packages).
 
 ```sh
-pnpm remove rwsdk-atp
-pnpm unlink rwsdk-atp
+pnpm remove @arsdehnel/rwsdk-atp
+pnpm unlink @arsdehnel/rwsdk-atp
 # then reinstall to restore the published version
-pnpm add rwsdk-atp@git+https://tangled.org/arsdehnel.com/rwsdk-atp.git
+pnpm add @arsdehnel/rwsdk-atp
 ```
 
 > **Note:** `pnpm link` requires the `dist/` folder to exist. Run `pnpm build` at least once before linking if you haven't started `pnpm dev` yet.
