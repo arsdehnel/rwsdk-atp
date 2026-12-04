@@ -1,3 +1,9 @@
+## [1.0.4](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.3...v1.0.4) (2026-12-04)
+
+### Bug Fixes
+
+* try providing an overridden fetch to the atproto packages instead ([40f25b0](https://github.com/arsdehnel/rwsdk-atp/commit/40f25b0eea3a79e0a1cd856e80b769c7adf8830e))
+
 ## [1.0.3](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.2...v1.0.3) (2026-12-04)
 
 ### Bug Fixes
