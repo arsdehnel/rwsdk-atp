@@ -1,3 +1,9 @@
+## [1.0.3](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.2...v1.0.3) (2026-12-04)
+
+### Bug Fixes
+
+* avoid optimization of this package in consuming apps ([fb9a361](https://github.com/arsdehnel/rwsdk-atp/commit/fb9a361701d41dc525bd8de59ad169e14deca30f))
+
 ## [1.0.2](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.1...v1.0.2) (2026-11-28)
 
 ### Bug Fixes
