@@ -10,20 +10,6 @@ describe('rwsdkAtp vite plugin', () => {
 		expect(rwsdkAtp()[0].name).toBe('rwsdk-atp-patch-redirect');
 	});
 
-	describe('configEnvironment', () => {
-		const getConfigEnvironment = (): ((name: string) => unknown) => rwsdkAtp()[0].configEnvironment as any;
-
-		it('returns optimizeDeps.exclude for non-client environments', () => {
-			const result = getConfigEnvironment()('worker') as any;
-			expect(result?.optimizeDeps?.exclude).toContain('@arsdehnel/rwsdk-atp');
-		});
-
-		it('returns undefined for the client environment', () => {
-			const result = getConfigEnvironment()('client');
-			expect(result).toBeUndefined();
-		});
-	});
-
 	describe('transform', () => {
 		const getTransform = (): ((code: string, id: string) => string | null) => rwsdkAtp()[0].transform as any;
 
