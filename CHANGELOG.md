@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.6...v1.1.0) (2026-12-05)
+
+### Features
+
+* add new guest upgrade collision error ([9067ad7](https://github.com/arsdehnel/rwsdk-atp/commit/9067ad7cf6147965a56aad8460b35be5b71c02be))
+
 ## [1.0.6](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.5...v1.0.6) (2026-12-05)
 
 ### Bug Fixes
