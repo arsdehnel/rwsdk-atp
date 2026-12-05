@@ -1,3 +1,21 @@
+## [1.0.5](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.4...v1.0.5) (2026-12-04)
+
+### Bug Fixes
+
+* try patching the request constructor ([7d88776](https://github.com/arsdehnel/rwsdk-atp/commit/7d887768fae76b0b7abdfa02a8cc17ab9904ba07))
+
+## [1.0.4](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.3...v1.0.4) (2026-12-04)
+
+### Bug Fixes
+
+* try providing an overridden fetch to the atproto packages instead ([40f25b0](https://github.com/arsdehnel/rwsdk-atp/commit/40f25b0eea3a79e0a1cd856e80b769c7adf8830e))
+
+## [1.0.3](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.2...v1.0.3) (2026-12-04)
+
+### Bug Fixes
+
+* avoid optimization of this package in consuming apps ([fb9a361](https://github.com/arsdehnel/rwsdk-atp/commit/fb9a361701d41dc525bd8de59ad169e14deca30f))
+
 ## [1.0.2](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.1...v1.0.2) (2026-11-28)
 
 ### Bug Fixes
