@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	AtpOperationError,
 	DatabaseOperationError,
+	GuestUpgradeCollisionError,
 	InvalidDIDError,
 	InvalidUUIDError,
 	MissingAtpRecordError,
@@ -18,6 +19,7 @@ describe('RepositoryError (base)', () => {
 		expect(new InvalidUUIDError('abc', 'User')).toBeInstanceOf(Error);
 		expect(new InvalidDIDError('abc', 'User')).toBeInstanceOf(Error);
 		expect(new MissingAtpRecordError('topic', 'abc123')).toBeInstanceOf(Error);
+		expect(new GuestUpgradeCollisionError('did:plc:abc')).toBeInstanceOf(Error);
 		expect(new DatabaseOperationError('doing something')).toBeInstanceOf(Error);
 		expect(new AtpOperationError('doing something')).toBeInstanceOf(Error);
 	});
@@ -28,6 +30,7 @@ describe('RepositoryError (base)', () => {
 		expect(new InvalidUUIDError('abc', 'User')).toBeInstanceOf(RepositoryError);
 		expect(new InvalidDIDError('abc', 'User')).toBeInstanceOf(RepositoryError);
 		expect(new MissingAtpRecordError('topic', 'abc123')).toBeInstanceOf(RepositoryError);
+		expect(new GuestUpgradeCollisionError('did:plc:abc')).toBeInstanceOf(RepositoryError);
 		expect(new DatabaseOperationError('doing something')).toBeInstanceOf(RepositoryError);
 		expect(new AtpOperationError('doing something')).toBeInstanceOf(RepositoryError);
 	});
@@ -152,6 +155,27 @@ describe('RepositoryOperationError', () => {
 	it('does not set cause for non-Error values', () => {
 		const err = new RepositoryOperationError('inserting Topic', 'some string');
 		expect(err.cause).toBeUndefined();
+	});
+});
+
+describe('GuestUpgradeCollisionError', () => {
+	it('is an instance of RepositoryError', () => {
+		expect(new GuestUpgradeCollisionError('did:plc:abc')).toBeInstanceOf(RepositoryError);
+	});
+
+	it('formats the message with the DID', () => {
+		const err = new GuestUpgradeCollisionError('did:plc:abc123');
+		expect(err.message).toBe('An account already exists for DID did:plc:abc123');
+	});
+
+	it('has code 409', () => {
+		const err = new GuestUpgradeCollisionError('did:plc:abc');
+		expect(err.code).toBe(409);
+	});
+
+	it('has name GuestUpgradeCollisionError', () => {
+		const err = new GuestUpgradeCollisionError('did:plc:abc');
+		expect(err.name).toBe('GuestUpgradeCollisionError');
 	});
 });
 
