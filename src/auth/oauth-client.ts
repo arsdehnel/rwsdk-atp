@@ -4,31 +4,6 @@ import { requestLock } from '../oauth/request-lock';
 import { stateStore } from '../oauth/state-store';
 import type { OAuthClientEnv } from './types';
 
-// Cloudflare Workers throws a TypeError in the Request constructor for
-// redirect: 'error'. The atproto libraries pass redirect: 'error' to
-// new Request() internally (via @atproto-labs/fetch's asRequest helper),
-// which throws before any fetch-level wrapper can intercept it.
-// Patching globalThis.Request converts redirect: 'error' to redirect: 'manual'
-// at construction time. redirect: 'error' is never valid in Cloudflare Workers
-// regardless, so this is correct behaviour for this runtime.
-function patchRequestConstructor(): void {
-	// biome-ignore lint/suspicious/noExplicitAny: patching a global built-in
-	if ((globalThis.Request as any).__cloudflarePatched) return;
-	const OrigRequest = globalThis.Request;
-	globalThis.Request = new Proxy(OrigRequest, {
-		construct(target: typeof Request, args: [RequestInfo | URL, RequestInit?], newTarget: typeof Request): object {
-			const [input, init] = args;
-			if (init?.redirect === 'error') {
-				return Reflect.construct(target, [input, { ...init, redirect: 'manual' }], newTarget);
-			}
-			return Reflect.construct(target, args, newTarget);
-		},
-	}) as typeof Request;
-	// biome-ignore lint/suspicious/noExplicitAny: patching a global built-in
-	(globalThis.Request as any).__cloudflarePatched = true;
-}
-patchRequestConstructor();
-
 export async function getOAuthClient(env: OAuthClientEnv): Promise<NodeOAuthClient> {
 	const {
 		APP_BASE_URL: appBaseUrl,
