@@ -77,6 +77,15 @@ export class DatabaseOperationError extends RepositoryError {
 	}
 }
 
+export class GuestUpgradeCollisionError extends RepositoryError {
+	public readonly code = 409;
+
+	constructor(did: string) {
+		super(`An account already exists for DID ${did}`);
+		this.name = 'GuestUpgradeCollisionError';
+	}
+}
+
 export class AtpOperationError extends RepositoryError {
 	public readonly code = 500;
 	public readonly atpStatus?: number;
