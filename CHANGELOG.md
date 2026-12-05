@@ -1,3 +1,9 @@
+## [1.0.6](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.5...v1.0.6) (2026-12-05)
+
+### Bug Fixes
+
+* remove the global fetch patch ([e9fbbd1](https://github.com/arsdehnel/rwsdk-atp/commit/e9fbbd13118614a3febca566897da5e5b43d5c43))
+
 ## [1.0.5](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.4...v1.0.5) (2026-12-04)
 
 ### Bug Fixes
