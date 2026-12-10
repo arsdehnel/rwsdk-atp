@@ -147,24 +147,34 @@ try {
 
 ### `AtpOperationError`
 
-An AT Protocol PDS operation failed. Always `500`. Use this in PDS repository functions to wrap errors from the ATP client, so callers get typed errors with XRPC metadata they can act on.
+An AT Protocol PDS operation failed. Always `500`. Callers receive a typed error with XRPC metadata they can act on.
 
 The constructor duck-types the `cause` for XRPC error metadata — if the cause has a numeric `status` >= 100 it is captured as `atpStatus`, if it has a string `error` it is captured as `atpError`, and `retryable` is derived from `shouldRetry()` if present.
+
+**You rarely construct this directly.** Use `PdsClient` from `@arsdehnel/rwsdk-atp/auth` instead of `@atproto/lex`'s `Client` and XRPC errors from `createRecord`, `putRecord`, and similar methods are automatically re-thrown as `AtpOperationError` before they reach your code:
+
+```ts
+import { getOAuthClient, PdsClient } from '@arsdehnel/rwsdk-atp/auth';
+
+const oauthClient = await getOAuthClient(env);
+const session = await oauthClient.restore(did);
+const client = new PdsClient(session);
+
+// If createRecord fails with an XRPC error, PdsClient re-throws it as AtpOperationError.
+// No try/catch needed here — the error is already typed when it reaches your caller.
+const result = await client.createRecord(record);
+```
+
+If you need to construct `AtpOperationError` manually — for example, when wrapping a lower-level ATP call that bypasses `PdsClient` — the constructor accepts any value as `cause` and extracts what it can:
 
 ```ts
 import { AtpOperationError } from '@arsdehnel/rwsdk-atp/errors';
 
-try {
-	const result = await pdsClient.createRecord(record);
-	// ...
-} catch (err) {
-	throw new AtpOperationError('createRecord stance', err);
-}
-// message: "ATP operation failed: createRecord stance"
-// code: 500
-// atpStatus: 401 (if the cause had status: 401)
-// atpError: "AuthenticationRequired" (if the cause had error: "AuthenticationRequired")
-// retryable: false (if the cause had shouldRetry: () => false)
+throw new AtpOperationError('sync view to PDS', originalError);
+// message: "ATP operation failed: sync view to PDS"
+// atpStatus: 401 (if originalError had status: 401)
+// atpError: "AuthenticationRequired" (if originalError had error: "AuthenticationRequired")
+// retryable: false (if originalError had shouldRetry: () => false)
 ```
 
 | Argument      | Type      | Description                                          |
