@@ -267,19 +267,21 @@ export default function Home({ ctx }: RequestInfo) {
 
 ## Making authenticated AT Protocol API calls
 
-The session cookie stores only the user's DID — a lightweight identifier. Making actual AT Proto API calls (reading or writing records) requires restoring the full OAuth session, which includes the access token and PDS endpoint. Use `oauthClient.restore(did)` to get an `OAuthSession`, then pass it to `@atproto/lex`'s `Client`:
+The session cookie stores only the user's DID — a lightweight identifier. Making actual AT Proto API calls (reading or writing records) requires restoring the full OAuth session, which includes the access token and PDS endpoint. Use `oauthClient.restore(did)` to get an `OAuthSession`, then pass it to `PdsClient`:
 
 ```ts
 import { env } from 'cloudflare:workers';
-import { Client } from '@atproto/lex';
-import { getOAuthClient } from '@arsdehnel/rwsdk-atp/auth';
+import { getOAuthClient, PdsClient } from '@arsdehnel/rwsdk-atp/auth';
 
 const oauthClient = await getOAuthClient(env);
 const oauthSession = await oauthClient.restore(did);
 
-const lexClient = new Client(oauthSession);
-// lexClient is now authenticated as the user and can make AT Proto API calls
+const client = new PdsClient(oauthSession);
+// client is now authenticated as the user and can make AT Proto API calls
+await client.createRecord({ $type: 'com.example.post', text: 'Hello' });
 ```
+
+`PdsClient` is a thin wrapper around `@atproto/lex`'s `Client`. It's a drop-in with the same API, but any XRPC error thrown by `createRecord`, `putRecord`, or similar methods is automatically caught and re-thrown as an [`AtpOperationError`](./errors#atpoperationerror). This means callers always get a typed error with a reliable `retryable` flag rather than a raw error from the AT Protocol client library.
 
 `restore()` will throw if the OAuth session has expired or been revoked. Handle that case by revoking the local session and directing the user back to the login flow.
 
