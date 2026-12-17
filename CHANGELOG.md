@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/arsdehnel/rwsdk-atp/compare/v1.1.0...v1.2.0) (2026-12-10)
+
+### Features
+
+* improved error handling for PDS client calls ([4187493](https://github.com/arsdehnel/rwsdk-atp/commit/4187493a03af162b731f355c3de0986188a387cd))
+
 ## [1.1.0](https://github.com/arsdehnel/rwsdk-atp/compare/v1.0.6...v1.1.0) (2026-12-05)
 
 ### Features
