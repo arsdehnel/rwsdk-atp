@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/arsdehnel/rwsdk-atp/compare/v1.2.0...v1.3.0) (2026-12-17)
+
+### Features
+
+* streamline response structures to outcomes concept ([b8e92eb](https://github.com/arsdehnel/rwsdk-atp/commit/b8e92eba7319fd01fea3ef02354f835abf17ddcc))
+
 ## [1.2.0](https://github.com/arsdehnel/rwsdk-atp/compare/v1.1.0...v1.2.0) (2026-12-10)
 
 ### Features
